@@ -1,3 +1,6 @@
+# Constants for game
+CAPTION = "A s t e r o i d s"
+
 SCREEN_WIDTH = 1280
 SCREEN_HEIGHT = 720
 LINE_WIDTH = 2
