@@ -12,14 +12,17 @@ from shot import Shot
 
 # Class to represent a player (triangular shaped)
 class Player(CircleShape):
+    # Constructor
     def __init__(self, x, y):
         super().__init__(x, y, PLAYER_RADIUS)
         self.rotation = 0
         self.shoot_timer = 0
 
+    # Draw Player
     def draw(self, screen):
         pygame.draw.polygon(screen, "white", self.triangle(), LINE_WIDTH)
 
+    # Draw a triangular player
     def triangle(self):
         forward = pygame.Vector2(0, 1).rotate(self.rotation)
         right = pygame.Vector2(0, 1).rotate(self.rotation + 90) * self.radius / 1.5
@@ -28,7 +31,7 @@ class Player(CircleShape):
         c = self.position - forward * self.radius + right
         return [a, b, c]
     
-    
+    # Call method depending on key pressed
     def update(self, dt):
         self.shoot_timer -= dt
         keys = pygame.key.get_pressed()
