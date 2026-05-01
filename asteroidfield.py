@@ -10,6 +10,7 @@ from constants import (
     SCREEN_HEIGHT,
     SCREEN_WIDTH,
 )
+from logger import log_event
 
 
 class AsteroidField(pygame.sprite.Sprite):
@@ -36,14 +37,17 @@ class AsteroidField(pygame.sprite.Sprite):
         ],
     ]
 
+    # Constructor
     def __init__(self):
         pygame.sprite.Sprite.__init__(self, self.containers)
         self.spawn_timer = 0.0
 
+    # Spawn an asteroid
     def spawn(self, radius, position, velocity):
         asteroid = Asteroid(position.x, position.y, radius)
         asteroid.velocity = velocity
 
+    # Randomly spawn an astroid of various sizes
     def update(self, dt):
         self.spawn_timer += dt
         if self.spawn_timer > ASTEROID_SPAWN_RATE_SECONDS:
